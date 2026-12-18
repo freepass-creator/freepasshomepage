@@ -1,4 +1,4 @@
-/* 뮤카패스 — «누구세요» 입구 + 문구 복사 + 폰 하단 문의 버튼 */
+/* 프리패스ERP — «누구세요» 입구 + 문구 복사 + 폰 하단 문의 버튼 */
 (function () {
   "use strict";
   /* 첫 화면을 먼저 그린 뒤에 시작한다(아래쪽 등장 효과·메뉴 연결은 그려진 다음이어도 눈에 띄지 않는다) */
@@ -12,7 +12,7 @@
         "견적기와 <b>우리 팀 이름을 단 고객용 화면(화이트라벨)</b>으로 바로 제안",
         "전자계약부터 실적 기준 <b>영업 정산</b>까지 한 흐름"
       ],
-      msg: "[뮤카패스] 영업 채널(영업팀·대리점)입니다. 상품 찾기와 파트너 등록이 궁금해요."
+      msg: "[프리패스ERP] 영업 채널(영업팀·대리점)입니다. 상품 찾기와 파트너 등록이 궁금해요."
     },
     supplier: {
       title: "차만 <em class=\"pop\">잘</em> 준비해 주시면,<br>세일즈와 계약은 파트너분들이 이어 드려요.",
@@ -21,7 +21,7 @@
         "상품이 영업 채널의 <b>검색과 제안으로 바로 연결</b>",
         "월마감 뒤 <b>공급사 청구까지</b> 실적 기준으로 바로 정리"
       ],
-      msg: "[뮤카패스] 공급사(렌터카사)입니다. 상품 입점 방법이 궁금해요."
+      msg: "[프리패스ERP] 공급사(렌터카사)입니다. 상품 입점 방법이 궁금해요."
     },
     etc: {
       title: "필요한 구조를 함께 만들어요.",
@@ -29,7 +29,7 @@
         "상품 공급·영업 운영·사업 제휴 모두 이야기할 수 있어요",
         "정해진 양식 없이 <b>카톡으로 편하게</b> 시작해요"
       ],
-      msg: "[뮤카패스] 제휴 문의드립니다."
+      msg: "[프리패스ERP] 제휴 문의드립니다."
     }
   };
 
@@ -338,39 +338,7 @@
 
 
 
-(() => {
-  const list = document.querySelector('.tool-select');
-  if (!list) return;
-  const tabs = [...list.querySelectorAll('[role=tab]')];
-  function select(tab, focus = false) {
-    for (const item of tabs) {
-      const chosen = item === tab;
-      item.setAttribute('aria-selected', String(chosen));
-      item.tabIndex = chosen ? 0 : -1;
-      document.getElementById(item.getAttribute('aria-controls')).hidden = !chosen;
-    }
-    if (focus) tab.focus();
-  }
-  tabs.forEach(tab => tab.addEventListener('click', () => select(tab)));
-  list.addEventListener('keydown', event => {
-    const active = tabs.indexOf(event.target);
-    if (active < 0) return;
-    const keys = {ArrowRight: (active + 1) % tabs.length, ArrowLeft: (active + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1};
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    select(tabs[keys[event.key]], true);
-  });
-  const deepLinks = {'#erp-guide-h': 'tool-search', '#quote-guide-h': 'tool-quote', '#contract-tool': 'contract-tool', '#white-preview-h': 'tool-white'};
-  function followHash() {
-    const id = deepLinks[location.hash];
-    if (!id) return;
-    select(document.getElementById(id));
-    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({block:'start'}));
-  }
-  document.querySelectorAll('a[href="#quote-guide-h"],a[href="#contract-tool"],a[href="#white-preview-h"]').forEach(link => link.addEventListener('click', () => select(document.getElementById(deepLinks[link.hash]))));
-  window.addEventListener('hashchange', followHash);
-  followHash();
-})();
+/* 쓰는 도구: 탭 대신 서비스 하나씩 띠로 보여 준다 — 바로 가기는 보통 링크 */
 
 
 
@@ -388,7 +356,7 @@
     if (!reduceMotion.matches && output.animate) {
       const row = output.closest('.tool-preview-row');
       rows.get(row)?.cancel();
-      rows.set(row, row.animate([{backgroundColor:'#d6f5ee'}, {backgroundColor:'#fff'}], {duration:420,easing:'ease-out'}));
+      rows.set(row, row.animate([{backgroundColor:'#d8e6f3'}, {backgroundColor:'#fff'}], {duration:420,easing:'ease-out'}));
     }
   });
 })();

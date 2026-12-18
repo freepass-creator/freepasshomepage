@@ -1,12 +1,12 @@
 {
- "name": "뮤카패스",
- "short_name": "뮤카패스",
+ "name": "프리패스ERP",
+ "short_name": "프리패스ERP",
  "description": "장기렌트 영업지원 플랫폼",
  "start_url": "/",
  "display": "browser",
  "lang": "ko",
  "background_color": "#ffffff",
- "theme_color": "#1a9aa2",
+ "theme_color": "#1b2a4a",
  "icons": [
   {
    "src": "/assets/apple-touch-icon.png",
