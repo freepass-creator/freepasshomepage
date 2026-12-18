@@ -356,7 +356,7 @@
     if (!reduceMotion.matches && output.animate) {
       const row = output.closest('.tool-preview-row');
       rows.get(row)?.cancel();
-      rows.set(row, row.animate([{backgroundColor:'#d6f5ee'}, {backgroundColor:'#fff'}], {duration:420,easing:'ease-out'}));
+      rows.set(row, row.animate([{backgroundColor:'#d8e6f3'}, {backgroundColor:'#fff'}], {duration:420,easing:'ease-out'}));
     }
   });
 })();
