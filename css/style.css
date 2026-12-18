@@ -1,6 +1,6 @@
 /* 뮤카패스 — 2026-11 개편. 착한거래 느낌(포스터 제목 · 형광펜 · 큰 버튼 하나)을 뮤카 청록(#5b9fd4)으로. */
-@font-face{font-family:"Pretendard Variable";font-weight:500 800;font-display:swap;src:url(/assets/fonts/PretendardVariable-site.woff2?v=20261218-erp) format("woff2")}
-@font-face{font-family:"Poster";font-weight:700;font-display:swap;src:url(/assets/fonts/GmarketSansBold-sub.woff2?v=20261218-erp) format("woff2")}
+@font-face{font-family:"Pretendard Variable";font-weight:500 800;font-display:swap;src:url(/assets/fonts/PretendardVariable-site.woff2?v=20261218-noabout) format("woff2")}
+@font-face{font-family:"Poster";font-weight:700;font-display:swap;src:url(/assets/fonts/GmarketSansBold-sub.woff2?v=20261218-noabout) format("woff2")}
 :root{
   --teal:#5b9fd4;--teal-deep:#205889;--teal-ink:#20365e;--mint:#ccdff0;--mint-2:#eaf2f9;
   --ink:#0b0b0c;--ink-2:#3c3c40;--sub:#6b6f76;--line:#e3e3e3;--card-dark:#1b1d1f;--bg:#fff;--bg-2:#f6f7f7;
