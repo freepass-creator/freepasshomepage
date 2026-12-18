@@ -1,6 +1,6 @@
 /* 뮤카패스 — 2026-11 개편. 착한거래 느낌(포스터 제목 · 형광펜 · 큰 버튼 하나)을 뮤카 청록(#21B1BA)으로. */
-@font-face{font-family:"Pretendard Variable";font-weight:500 800;font-display:swap;src:url(/assets/fonts/PretendardVariable-site.woff2?v=20261126-cloa-v2) format("woff2")}
-@font-face{font-family:"Poster";font-weight:700;font-display:swap;src:url(/assets/fonts/GmarketSansBold-sub.woff2?v=20261126-cloa-v2) format("woff2")}
+@font-face{font-family:"Pretendard Variable";font-weight:500 800;font-display:swap;src:url(/assets/fonts/PretendardVariable-site.woff2?v=20261218-erp) format("woff2")}
+@font-face{font-family:"Poster";font-weight:700;font-display:swap;src:url(/assets/fonts/GmarketSansBold-sub.woff2?v=20261218-erp) format("woff2")}
 :root{
   --teal:#21B1BA;--teal-deep:#178a92;--teal-ink:#0e6a70;--mint:#c9f1f3;--mint-2:#e9f9fa;
   --ink:#0b0b0c;--ink-2:#3c3c40;--sub:#6b6f76;--line:#e3e3e3;--card-dark:#1b1d1f;--bg:#fff;--bg-2:#f6f7f7;
@@ -1334,3 +1334,31 @@ a.family,a.about-link,a.board-col,.start-choices,.tool>span,.flow-steps em,.wire
   .cloa-heading h2.poster{font-size:clamp(25px,6.4vw,30px)}
   .cloa-heading h2 .pre{font-size:clamp(15px,4.1vw,19px)}
 }
+
+/* 12-18 프리패스ERP 재구성: 글자 도장, 흐르는 서비스 띠, 서비스 하나씩 띠 */
+.stamp--txt{color:#fff;line-height:1;font-size:.86em;letter-spacing:-.04em;padding:.16em .3em .18em}
+.svc-flow{display:flex;align-items:stretch;background:#0d6870;color:#fff;overflow:hidden}
+.svc-flow-k{position:relative;z-index:1;flex:none;margin:0;display:flex;align-items:center;padding:12px 24px 12px max(20px,calc((100vw - 1200px)/2));background:#0a5359;font-size:14px;line-height:1.35;font-weight:800;color:#fff2c2}
+.svc-flow-v{min-width:0;flex:1;overflow:hidden}
+.svc-flow-in{display:flex;width:max-content;animation:svcFlow 48s linear infinite}
+.svc-flow-in>div{display:flex}
+.svc-flow:hover .svc-flow-in,.svc-flow:focus-within .svc-flow-in{animation-play-state:paused}
+.svc-flow a{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 26px;color:#fff;font-size:16px;white-space:nowrap;text-decoration:none}
+.svc-flow a b{font-weight:800}.svc-flow a span{font-size:13.5px;color:#d7f1f2}
+.svc-flow a:hover{background:#ffffff1f}
+@keyframes svcFlow{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.svc-flow-in{animation:none}.svc-flow-v{overflow-x:auto}}
+@media (max-width:640px){.svc-flow-k{padding:10px 14px 10px 20px;font-size:12.5px}.svc-flow a{min-height:52px;padding:0 18px;font-size:15px}}
+.tool-jump .tool{text-decoration:none;color:inherit}
+.tools .band{position:relative;margin-top:28px;padding-block:clamp(40px,6vw,72px);box-shadow:0 0 0 100vmax var(--bd);clip-path:inset(0 -100vmax);background:var(--bd);scroll-margin-top:72px}
+.band--search{--bd:#f4f8f8}.band--white{--bd:#e3ebec}.band--quote{--bd:#d9e4e5}.band--contract{--bd:#0d6870;color:#fff}
+.band--contract .erp-text h3,.band--contract .erp-text p{color:#fff}
+.band-tag{display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:99px;background:#fff;color:#0d6870;font-size:13px;font-weight:800}
+.band--contract .band-tag{background:#fff2c2;color:#5a4410}
+.tools .ai-band{margin-top:56px}
+.tools .band{border:0;border-radius:0;outline:0}
+.tools .band{box-shadow:0 0 0 100vmax var(--bd);padding-inline:0}
+@media (max-width:640px){.tools .band{padding-inline:0}}
+.tools .band+.band{margin-top:0}
+.band--contract .tool-preview{color:#0b0b0c}
+@media (max-width:640px){.logo img{height:21px}.stamp--txt{font-size:.7em}}
