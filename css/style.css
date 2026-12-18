@@ -1374,3 +1374,19 @@ a.family,a.about-link,a.board-col,.start-choices,.tool>span,.flow-steps em,.wire
 @media (prefers-reduced-motion:reduce){.hub-out{animation:none}}
 @media (max-width:860px){.src{min-height:54px}.src .raw{font-size:9px}.hub-out b{font-size:9.5px}.hub-out{margin:3px 6px 0;padding:4px}}
 @media (max-width:860px){.hub-out b{white-space:normal;font-size:9px;line-height:1.25;word-break:keep-all}.hub-out em{font-size:8.5px}}
+
+/* 12-18 시연판 칸 높이 고정 — 글꼴이 늦게 오면 칸이 커져 화면이 밀렸다(CLS 0.17) */
+.src{height:66px;min-height:0}
+@media (max-width:860px){.src{height:54px}}
+/* 12-18 서비스 띠도 화면 밖이면 글꼴 도착 뒤 띠마다 펼친다(main.js unfold) */
+.tools .band:not(.cv-open){content-visibility:auto;contain-intrinsic-size:auto 760px}
+/* 12-18 머리 로고 영문↔한글 전환: 영문이 위로 빠지면 한글이 아래에서 올라온다. opacity·transform 만 써서 다시 그리기 없음 */
+.logo.ci-swap{display:grid;justify-items:start;align-items:center;overflow:hidden}
+.ci-swap img{grid-area:1/1}
+.ci-swap .ci-ko{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .ci-swap .ci-en,.ci-swap .ci-ko{will-change:transform,opacity;animation:ciEn 10s cubic-bezier(.65,0,.35,1) 3.5s infinite both}
+  .ci-swap .ci-ko{animation-name:ciKo}
+}
+@keyframes ciEn{0%,52%{opacity:1;transform:none}60%{opacity:0;transform:translateY(-60%)}60.01%,88%{opacity:0;transform:translateY(60%)}96%,100%{opacity:1;transform:none}}
+@keyframes ciKo{0%,54%{opacity:0;transform:translateY(60%)}62%,84%{opacity:1;transform:none}92%{opacity:0;transform:translateY(-60%)}92.01%,100%{opacity:0;transform:translateY(60%)}}
