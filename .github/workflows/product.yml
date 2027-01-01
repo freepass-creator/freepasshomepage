@@ -4,11 +4,11 @@ permissions:
   contents: read
 jobs:
   test:
-    if: github.event.repository.private && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: [self-hosted, "${{ vars.PROJECT_CI_RUNNER || format('project-{0}', github.event.repository.name) }}"]
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 tools/check-entry.py
+      - run: python3 tools/check-entry.py index.html privacy.html
