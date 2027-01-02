@@ -28,7 +28,7 @@ class Entry(HTMLParser):
                 self.template_depth += 1
             elif tag in {"script", "style"}:
                 self.raw_tag = tag
-            elif not self.template_depth and tag not in {"body", "link", "meta", "base"}:
+            elif not self.template_depth and tag in {"img", "svg", "video", "audio", "iframe", "canvas", "object", "embed", "input"}:
                 self.has_body_content = True
         attrs = dict(attrs)
         if tag == "base" and self.base is None and attrs.get("href") is not None:
