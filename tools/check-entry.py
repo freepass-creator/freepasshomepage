@@ -1,4 +1,4 @@
-"""정적 사이트가 배포할 HTML의 로컬 스크립트·스타일시트를 네트워크 없이 확인한다."""
+"""정적 사이트의 진입 문서와 로컬 스크립트·스타일시트를 네트워크 없이 확인한다."""
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -12,8 +12,24 @@ class Entry(HTMLParser):
         super().__init__()
         self.assets = []
         self.base = None
+        self.has_html = False
+        self.in_body = False
+        self.has_body_content = False
+        self.template_depth = 0
+        self.raw_tag = None
 
     def handle_starttag(self, tag, attrs):
+        if tag == "html":
+            self.has_html = True
+        if tag == "body":
+            self.in_body = True
+        if self.in_body:
+            if tag == "template":
+                self.template_depth += 1
+            elif tag in {"script", "style"}:
+                self.raw_tag = tag
+            elif not self.template_depth and tag not in {"body", "link", "meta", "base"}:
+                self.has_body_content = True
         attrs = dict(attrs)
         if tag == "base" and self.base is None and attrs.get("href") is not None:
             self.base = attrs["href"]
@@ -21,6 +37,19 @@ class Entry(HTMLParser):
             self.assets.append((self.getpos()[0], attrs["src"] or ""))
         if tag == "link" and "stylesheet" in (attrs.get("rel") or "").lower().split():
             self.assets.append((self.getpos()[0], attrs.get("href") or ""))
+
+
+    def handle_endtag(self, tag):
+        if tag == self.raw_tag:
+            self.raw_tag = None
+        if tag == "template" and self.template_depth:
+            self.template_depth -= 1
+        if tag == "body":
+            self.in_body = False
+
+    def handle_data(self, data):
+        if self.in_body and not self.template_depth and self.raw_tag is None and data.strip():
+            self.has_body_content = True
 
 
 def verify(root, entry):
@@ -33,6 +62,8 @@ def verify(root, entry):
     base = urljoin(url, document.base or "")
     checked = 0
     failures = []
+    if not document.has_html or not document.has_body_content:
+        failures.append(f"{entry} HTML 본문에 표시할 내용이 없음")
     for line, reference in document.assets:
         target = urlsplit(urljoin(base, reference.strip()))
         if not reference.strip() or reference.strip().startswith(("#", "?")):
